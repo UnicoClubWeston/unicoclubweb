@@ -3,7 +3,6 @@ import { Lexend_Giga } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import Analytics from "@/components/Analytics";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import FoundingMembersPopup from "@/components/FoundingMembersPopup";
 
@@ -68,7 +67,6 @@ export default function RootLayout({
     <html lang="en" className={lexendGiga.variable}>
       <body className="min-h-screen flex flex-col antialiased" suppressHydrationWarning>
         <SmoothScroll />
-        <Analytics />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
