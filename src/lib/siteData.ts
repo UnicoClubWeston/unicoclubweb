@@ -54,6 +54,9 @@ export const PLAYTOMIC = {
   reservations: process.env.NEXT_PUBLIC_PLAYTOMIC_RESERVATIONS ?? "#",
   classes:      process.env.NEXT_PUBLIC_PLAYTOMIC_CLASSES      ?? "#",
   memberships:  process.env.NEXT_PUBLIC_PLAYTOMIC_MEMBERSHIPS  ?? "#",
+  membershipClub:       process.env.NEXT_PUBLIC_PLAYTOMIC_MEMBERSHIP_CLUB       ?? "#",
+  membershipPadel:      process.env.NEXT_PUBLIC_PLAYTOMIC_MEMBERSHIP_PADEL      ?? "#",
+  membershipPickleball: process.env.NEXT_PUBLIC_PLAYTOMIC_MEMBERSHIP_PICKLEBALL ?? "#",
 } as const;
 
 export const SOCIALS = {
