@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { SOCIALS } from "@/lib/siteData";
+import { PLAYTOMIC, SOCIALS } from "@/lib/siteData";
 
 const PLANS = [
   {
     name: "Club Membership",
+    url: PLAYTOMIC.membershipClub,
     price: "$129",
     annual: "$1,290/year paid upfront",
     description: "Your access to the UNICO community, on and off the court.",
@@ -22,6 +23,7 @@ const PLANS = [
   },
   {
     name: "Padel Membership",
+    url: PLAYTOMIC.membershipPadel,
     price: "$299",
     annual: "$2,990/year paid upfront",
     description: "Play up to 3 times a week (12 times a month), any time.",
@@ -40,6 +42,7 @@ const PLANS = [
   },
   {
     name: "Pickleball Membership",
+    url: PLAYTOMIC.membershipPickleball,
     price: "$179",
     annual: "$1,790/year paid upfront",
     description: "Play up to 3 times a week (12 times a month), any time.",
@@ -147,21 +150,41 @@ export default function MembershipsSection() {
               </ul>
 
               <div className="mt-auto relative group">
-                <button
-                  type="button"
-                  disabled
-                  className={[
-                    "w-full inline-flex items-center justify-center px-6 py-3 rounded-md font-semibold text-sm cursor-not-allowed opacity-60",
+                {(() => {
+                  const href = plan.url !== "#" ? plan.url : PLAYTOMIC.memberships;
+                  const classes = [
+                    "w-full inline-flex items-center justify-center px-6 py-3 rounded-md font-semibold text-sm",
                     plan.highlight
                       ? "bg-[var(--accent)] text-white shadow-lg shadow-[var(--accent)]/30"
                       : "border border-[var(--border)] bg-white/5 text-[var(--text-primary)]",
-                  ].join(" ")}
-                >
-                  Become a member
-                </button>
-                <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-black/90 px-3 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
-                  Coming soon
-                </span>
+                  ];
+                  if (href === "#") {
+                    return (
+                      <>
+                        <button
+                          type="button"
+                          disabled
+                          className={[...classes, "cursor-not-allowed opacity-60"].join(" ")}
+                        >
+                          Become a member
+                        </button>
+                        <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-black/90 px-3 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
+                          Coming soon
+                        </span>
+                      </>
+                    );
+                  }
+                  return (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={[...classes, "transition-all hover:-translate-y-0.5"].join(" ")}
+                    >
+                      Become a member
+                    </a>
+                  );
+                })()}
               </div>
             </div>
           ))}
