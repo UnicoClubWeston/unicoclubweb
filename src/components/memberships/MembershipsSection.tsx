@@ -4,7 +4,8 @@ import { SOCIALS } from "@/lib/siteData";
 const PLANS = [
   {
     name: "Club Membership",
-    price: "$179",
+    price: "$129",
+    annual: "$1,290/year paid upfront",
     description: "Your access to the UNICO community, on and off the court.",
     highlight: false,
     badge: null as string | null,
@@ -12,7 +13,7 @@ const PLANS = [
       "Gym access",
       "Coworking access",
       "25% off padel bookings",
-      "30% off pickleball bookings",
+      "40% off pickleball bookings",
       "Cancel up to 12 hrs before your slot",
       "10% off class packages (min. 5)",
       "10% off Pro Shop",
@@ -20,17 +21,36 @@ const PLANS = [
     ],
   },
   {
-    name: "All You Can Play · Padel + Pickleball",
+    name: "Padel Membership",
     price: "$299",
-    description: "Play every day. Both sports, one membership.",
+    annual: "$2,990/year paid upfront",
+    description: "Play up to 3 times a week (12 times a month), any time.",
     highlight: true,
-    badge: "Limited spots · Max. 100 members",
+    badge: null as string | null,
     perks: [
-      "1 daily booking included, off-peak 10 AM to 4 PM — padel or pickleball",
-      "50% off additional bookings",
-      "Cancel up to 12 hrs before your slot",
+      "Up to 3 bookings per week (12 per month) included, padel or pickleball, any time (max. 1 per day)",
+      "50% off additional padel or pickleball bookings",
       "Gym access",
       "Coworking access",
+      "Cancel up to 12 hrs before your slot",
+      "20% off class packages (min. 5)",
+      "10% off Pro Shop",
+      "Members-only events",
+    ],
+  },
+  {
+    name: "Pickleball Membership",
+    price: "$179",
+    annual: "$1,790/year paid upfront",
+    description: "Play up to 3 times a week (12 times a month), any time.",
+    highlight: false,
+    badge: null as string | null,
+    perks: [
+      "Up to 3 pickleball bookings per week (12 per month) included, any time (max. 1 per day)",
+      "50% off additional padel or pickleball bookings",
+      "Gym access",
+      "Coworking access",
+      "Cancel up to 12 hrs before your slot",
       "20% off class packages (min. 5)",
       "10% off Pro Shop",
       "Members-only events",
@@ -40,11 +60,9 @@ const PLANS = [
 
 const TERMS = [
   "\"Included booking\" covers the member's own spot; other players pay their spot at current rates.",
-  "Maximum one free active booking per player.",
+  "Included bookings: maximum one per day, subject to availability.",
   "Booking cancellation: up to 12 hrs before for members; 24 hrs for non-members.",
   "Class discounts apply to packages of 5 classes or more.",
-  "All You Can Play: benefit valid for bookings between 10 AM and 4 PM.",
-  "All You Can Play limited to 100 members.",
 ];
 
 function CheckIcon() {
@@ -76,20 +94,20 @@ export default function MembershipsSection() {
         />
         <div className="relative max-w-3xl mx-auto flex flex-col items-center gap-6 text-center">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)] text-xs font-semibold uppercase tracking-widest">
-            Two ways to join
+            Special launch pricing
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--text-primary)] leading-tight">
             Membership plans
           </h1>
           <p className="text-[var(--text-secondary)] text-lg leading-relaxed max-w-xl">
-            Pick the plan that fits how you play. Both options unlock gym access, coworking, and booking discounts.
+            Pick the plan that fits how you play. Every membership unlocks gym access, coworking, and booking discounts.
           </p>
         </div>
       </section>
 
       {/* ── Plan cards ───────────────────────────────────────── */}
       <section className="pb-16 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
           {PLANS.map((plan) => (
             <div
               key={plan.name}
@@ -105,9 +123,12 @@ export default function MembershipsSection() {
                 <p className="text-[var(--text-secondary)] text-sm leading-relaxed">{plan.description}</p>
               </div>
 
-              <div className="flex items-baseline gap-1">
-                <span className="text-4xl font-bold text-[var(--text-primary)]">{plan.price}</span>
-                <span className="text-[var(--text-muted)] text-sm">/month</span>
+              <div className="flex flex-col gap-1">
+                <div className="flex items-baseline gap-1">
+                  <span className="text-4xl font-bold text-[var(--text-primary)]">{plan.price}</span>
+                  <span className="text-[var(--text-muted)] text-sm">/month</span>
+                </div>
+                <span className="text-[var(--text-muted)] text-sm">or {plan.annual}</span>
               </div>
 
               {plan.badge && (
@@ -147,16 +168,16 @@ export default function MembershipsSection() {
         </div>
       </section>
 
-      {/* ── Founding Member banner ──────────────────────────── */}
+      {/* ── Annual plan banner ─────────────────────────────── */}
       <section className="pb-16 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto p-8 rounded-2xl border border-[var(--accent)]/50 bg-[var(--bg-card)] flex flex-col lg:flex-row lg:items-center gap-8">
+        <div className="max-w-6xl mx-auto p-8 rounded-2xl border border-[var(--accent)]/50 bg-[var(--bg-card)] flex flex-col lg:flex-row lg:items-center gap-8">
           <div className="flex-1 flex flex-col gap-3">
             <span className="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/15 text-[var(--accent)] text-xs font-semibold uppercase tracking-wide">
-              Limited spots · Pre-opening
+              Annual plan
             </span>
-            <h2 className="text-[var(--text-primary)] font-bold text-2xl">Become a Founding Member</h2>
+            <h2 className="text-[var(--text-primary)] font-bold text-2xl">Pay for the year upfront</h2>
             <p className="text-[var(--text-secondary)] text-sm leading-relaxed max-w-md">
-              Choose either membership and prepay for the year. Be part of UNICO from day one.
+              Choose any membership, prepay for the year and get 2 months free.
             </p>
             <a
               href={SOCIALS.whatsappCommercial.url}
@@ -169,12 +190,8 @@ export default function MembershipsSection() {
           </div>
           <div className="flex gap-4">
             <div className="flex-1 min-w-[140px] p-5 rounded-xl bg-[var(--bg-base)] border border-[var(--border)]">
-              <p className="text-2xl font-bold text-[var(--accent)]">2 years</p>
-              <p className="text-[var(--text-muted)] text-xs mt-1">with your rate locked</p>
-            </div>
-            <div className="flex-1 min-w-[140px] p-5 rounded-xl bg-[var(--bg-base)] border border-[var(--border)]">
-              <p className="text-2xl font-bold text-[var(--accent)]">1 month</p>
-              <p className="text-[var(--text-muted)] text-xs mt-1">free — pay 11, play 12</p>
+              <p className="text-2xl font-bold text-[var(--accent)]">2 months</p>
+              <p className="text-[var(--text-muted)] text-xs mt-1">free — pay 10, play 12</p>
             </div>
           </div>
         </div>
@@ -182,11 +199,11 @@ export default function MembershipsSection() {
 
       {/* ── Family membership ───────────────────────────────── */}
       <section className="pb-16 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto p-6 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto p-6 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-[var(--text-primary)] font-semibold mb-1">Add your family</p>
+            <p className="text-[var(--text-primary)] font-semibold mb-1">Family plans</p>
             <p className="text-[var(--text-secondary)] text-sm">
-              Family membership (inquire) — partner and children options, coming soon.
+              Family plans available — ask us for details.
             </p>
           </div>
           <a
@@ -202,7 +219,7 @@ export default function MembershipsSection() {
 
       {/* ── Terms ────────────────────────────────────────────── */}
       <section className="pb-24 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <p className="text-[var(--accent)] text-xs font-semibold uppercase tracking-widest mb-4">Terms</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
             {TERMS.map((term) => (
