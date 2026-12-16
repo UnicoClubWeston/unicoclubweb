@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | Unico Club Weston",
   },
   description:
-    "Padel and pickleball club in Weston, FL. Book your court online, find us at 2955 West Corporate Lakes Blvd, and join our community.",
+    "Padel and pickleball club in Weston, FL. Book your court online, find us at 2955 West Corporate Lakes Blvd, Suite 200, and join our community.",
 
   keywords: [
     "padel",
