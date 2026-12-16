@@ -133,7 +133,7 @@ export default function MapSection() {
               </div>
               <div className="text-[var(--text-secondary)] text-sm leading-relaxed">
                 <p>{ADDRESS.line1}</p>
-                <p>{ADDRESS.line2}</p>
+                <p>{ADDRESS.city}, {ADDRESS.region} {ADDRESS.postalCode}</p>
               </div>
             </div>
 
