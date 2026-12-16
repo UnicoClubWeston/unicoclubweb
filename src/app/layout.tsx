@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://unico.club"),
 
   title: {
-    default: "UnicoClub — Padel Club Weston, FL",
-    template: "%s | UnicoClub",
+    default: "Unico Club Weston · Padel, Pickleball & Gym",
+    template: "%s | Unico Club Weston",
   },
   description:
-    "Premier padel club in Weston, FL. Book your court online, find us at 2955 West Corporate Lakes Blvd, and join our community.",
+    "Padel and pickleball club in Weston, FL. Book your court online, find us at 2955 West Corporate Lakes Blvd, and join our community.",
 
   keywords: [
     "padel",
@@ -32,6 +32,8 @@ export const metadata: Metadata = {
     "padel club weston",
     "padel south florida",
     "padel broward",
+    "pickleball weston",
+    "pickleball club weston",
     "book padel court",
     "unico club",
     "unicoclub",
@@ -39,18 +41,18 @@ export const metadata: Metadata = {
   ],
 
   openGraph: {
-    title: "UnicoClub — Padel Club Weston, FL",
-    description: "Premier padel club in Weston, FL. Book your court online.",
+    title: "Unico Club Weston · Padel, Pickleball & Gym",
+    description: "Padel and pickleball club in Weston, FL. Book your court online.",
     url: "https://unico.club",
-    siteName: "UnicoClub",
+    siteName: "Unico Club Weston",
     locale: "en_US",
     type: "website",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "UnicoClub — Padel Club Weston, FL",
-    description: "Premier padel club in Weston, FL. Book your court online.",
+    title: "Unico Club Weston · Padel, Pickleball & Gym",
+    description: "Padel and pickleball club in Weston, FL. Book your court online.",
   },
 
   robots: {
