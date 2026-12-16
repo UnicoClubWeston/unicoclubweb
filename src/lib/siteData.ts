@@ -5,13 +5,13 @@ export const SITE = {
 } as const;
 
 export const ADDRESS = {
-  street: "2955 West Corporate Lakes Boulevard",
+  street: "2955 West Corporate Lakes Boulevard, Suite 200",
   city: "Weston",
   region: "FL",
   postalCode: "33331",
   country: "US",
-  line1: "2955 West Corporate Lakes Boulevard",
-  line2: "2955 West Corporate Lakes Boulevard, Weston, FL, 33331",
+  line1: "2955 West Corporate Lakes Boulevard, Suite 200",
+  line2: "2955 West Corporate Lakes Boulevard, Suite 200, Weston, FL, 33331",
   embedUrl:
     "https://www.google.com/maps?q=2955+West+Corporate+Lakes+Boulevard,+Weston,+FL+33331&output=embed",
   shareUrl:
@@ -46,7 +46,7 @@ export const HOURS_SUMMARY = "Mon–Fri 7am–11:30pm · Sat–Sun 8am–8pm";
 export const CONTACT = {
   phoneDisplay: "+1 (786) 767-1070",   // commercial — main public number
   phoneTel:     "+17867671070",
-  email:        null as string | null, // TODO: client to confirm
+  email:        "info@unico.club" as string | null,
 } as const;
 
 export const PLAYTOMIC = {
