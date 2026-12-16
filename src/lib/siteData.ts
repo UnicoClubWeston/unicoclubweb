@@ -13,9 +13,9 @@ export const ADDRESS = {
   line1: "2955 West Corporate Lakes Boulevard, Suite 200",
   line2: "2955 West Corporate Lakes Boulevard, Suite 200, Weston, FL, 33331",
   embedUrl:
-    "https://www.google.com/maps?q=2955+West+Corporate+Lakes+Boulevard,+Weston,+FL+33331&output=embed",
+    "https://www.google.com/maps?q=26.080634,-80.370440&z=17&output=embed",
   shareUrl:
-    "https://www.google.com/maps/search/?api=1&query=2955+West+Corporate+Lakes+Boulevard%2C+Weston%2C+FL+33331",
+    "https://www.google.com/maps/search/?api=1&query=26.080634%2C-80.370440",
 } as const;
 
 export const HOURS_DISPLAY: { day: string; hours: string | null }[] = [
