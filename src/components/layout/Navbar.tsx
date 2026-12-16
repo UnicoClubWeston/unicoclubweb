@@ -19,7 +19,7 @@ const NAV_ITEMS: NavItem[] = [
     kind: "group",
     label: "Padel",
     children: [
-      { label: "Book a court",  href: PLAYTOMIC.reservations, external: true },
+      { label: "Book a court",  href: "/book" },
       { label: "Book classes",  href: PLAYTOMIC.classes,      external: true },
       { label: "Shop",          href: PLACEHOLDER, comingSoon: true },
     ],
@@ -28,7 +28,7 @@ const NAV_ITEMS: NavItem[] = [
     kind: "group",
     label: "Pickleball",
     children: [
-      { label: "Book a court",  href: PLAYTOMIC.reservations, external: true },
+      { label: "Book a court",  href: "/book" },
       { label: "Book classes",  href: PLAYTOMIC.classes,      external: true },
       { label: "Shop",          href: PLACEHOLDER, comingSoon: true },
     ],
