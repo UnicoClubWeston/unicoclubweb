@@ -1,10 +1,7 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import { SOCIALS, PLAYTOMIC } from "@/lib/siteData";
 
-const PLAYTOMIC_URL = PLAYTOMIC.reservations !== "#" ? PLAYTOMIC.reservations : PLAYTOMIC.club;
-const USE_WIDGET    = false; // flip to true once widget is contracted
 
 const HOW_IT_WORKS = [
   {
@@ -101,43 +98,41 @@ export default function PlaytomicSection() {
               Choose your day and time. Fast, simple, and available from your phone.
             </p>
 
-            {USE_WIDGET ? (
-              /* ── Embedded Playtomic widget ─────────────────────
-                 Replace the src with the actual embed URL from Playtomic.
-                 The height may need adjusting depending on Playtomic's widget.
-              ─────────────────────────────────────────────────── */
-              <div className="w-full mt-4 rounded-2xl overflow-hidden border border-[var(--border)]">
-                <iframe
-                  src={PLAYTOMIC_URL}
-                  width="100%"
-                  height="700"
-                  style={{ border: 0 }}
-                  title="Book a court at unico.club"
-                  loading="lazy"
-                />
-              </div>
-            ) : (
-              /* ── External link to Playtomic ──────────────────── */
-              <div className="flex flex-col items-center gap-3 mt-2">
-                <a
-                  href={PLAYTOMIC_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-3 px-8 py-4 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-light)] text-white font-semibold text-base transition-all shadow-lg shadow-[var(--accent)]/30 hover:shadow-[var(--accent)]/50 hover:-translate-y-0.5"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
-                  </svg>
-                  Book on Playtomic
-                  <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                  </svg>
-                </a>
-                <p className="text-white/60 text-sm">
-                  You&apos;ll be redirected to the Playtomic booking system.
-                </p>
-              </div>
-            )}
+            <a
+              href="#booking"
+              className="group inline-flex items-center gap-3 px-8 py-4 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-light)] text-white font-semibold text-base transition-all shadow-lg shadow-[var(--accent)]/30 hover:shadow-[var(--accent)]/50 hover:-translate-y-0.5 mt-2"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+              </svg>
+              See availability
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Embedded Playtomic booking ─────────────────────── */}
+      <section id="booking" className="scroll-mt-20 px-4 sm:px-6 pb-12">
+        <div className="max-w-5xl mx-auto flex flex-col gap-4">
+          <div className="w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-white">
+            <iframe
+              src={PLAYTOMIC.embed}
+              width="100%"
+              style={{ border: 0, height: "min(900px, 85vh)", minHeight: 640 }}
+              title="Book a court at Unico Club"
+              allow="payment"
+            />
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-sm text-[var(--text-secondary)]">
+            <span>Prefer the app?</span>
+            <a
+              href={PLAYTOMIC.clubPage}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--accent)] hover:text-[var(--accent-light)] transition-colors"
+            >
+              Open Unico Club in Playtomic
+            </a>
           </div>
         </div>
       </section>
