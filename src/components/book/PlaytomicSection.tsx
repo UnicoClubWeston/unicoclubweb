@@ -65,7 +65,7 @@ export default function PlaytomicSection() {
     <div className="min-h-screen pt-16 bg-[var(--bg-base)]">
 
       {/* ── Hero con imagen de fondo ──────────────────────────── */}
-      <section className="relative min-h-[55vh] flex flex-col justify-end overflow-hidden">
+      <section className="relative min-h-[55vh] lg:min-h-[40vh] flex flex-col justify-end overflow-hidden">
         {/* Imagen aérea como fondo */}
         <Image
           src="/images/courts-aerial.jpg"
@@ -113,12 +113,12 @@ export default function PlaytomicSection() {
 
       {/* ── Embedded Playtomic booking ─────────────────────── */}
       <section id="booking" className="scroll-mt-20 px-4 sm:px-6 pb-12">
-        <div className="max-w-5xl mx-auto flex flex-col gap-4">
+        <div className="max-w-5xl lg:max-w-7xl mx-auto flex flex-col gap-4">
           <div className="w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-white">
             <iframe
               src={PLAYTOMIC.embed}
               width="100%"
-              style={{ border: 0, height: "min(900px, 85vh)", minHeight: 640 }}
+              className="block border-0 h-[min(900px,85vh)] min-h-[640px] lg:h-[calc(100vh-5rem)] lg:min-h-[820px]"
               title="Book a court at Unico Club"
               allow="payment"
             />
